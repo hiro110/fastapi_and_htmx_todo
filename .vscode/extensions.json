@@ -34,8 +34,5 @@
 
     // REST API
     "humao.rest-client",
-
-    // Docker（オプション）
-    "ms-azuretools.vscode-docker"
   ]
 }
