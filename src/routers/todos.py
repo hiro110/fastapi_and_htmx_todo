@@ -46,6 +46,7 @@ async def get_todos_html(
 @router.post(
     "",
     response_class=HTMLResponse,
+    status_code=201,
     summary="Todo作成",
     description="新しいTodoを作成してHTMLフラグメントを返す"
 )
@@ -76,6 +77,7 @@ async def create_todo_html(
 @router.put(
     "/{todo_id}/toggle",
     response_class=HTMLResponse,
+    status_code=201,
     summary="Todo完了状態切り替え",
     description="Todoの完了/未完了を切り替える"
 )
@@ -151,6 +153,7 @@ async def get_edit_form(
 @router.put(
     "/{todo_id}",
     response_class=HTMLResponse,
+    status_code=201,
     summary="Todo更新",
     description="既存のTodoを更新する"
 )
