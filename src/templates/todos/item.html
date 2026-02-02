@@ -1,0 +1,67 @@
+<div
+    id="todo-{{ todo.id }}"
+    class="bg-white p-4 rounded-lg shadow-md border-l-4 {% if todo.priority.value == 'high' %}border-red-500{% elif todo.priority.value == 'medium' %}border-yellow-500{% else %}border-green-500{% endif %} {% if todo.completed %}opacity-60{% endif %}"
+>
+    <div class="flex items-start gap-4">
+        <!-- Checkbox -->
+        <input
+            type="checkbox"
+            {% if todo.completed %}checked{% endif %}
+            hx-put="/todos/{{ todo.id }}/toggle"
+            hx-target="#todo-{{ todo.id }}"
+            hx-swap="outerHTML"
+            class="mt-1 h-5 w-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
+        >
+
+        <!-- Content -->
+        <div class="flex-1">
+            <h3 class="text-lg font-semibold text-gray-800 {% if todo.completed %}line-through{% endif %}">
+                {{ todo.title }}
+            </h3>
+
+            {% if todo.description %}
+                <p class="text-gray-600 mt-1 {% if todo.completed %}line-through{% endif %}">
+                    {{ todo.description }}
+                </p>
+            {% endif %}
+
+            <div class="flex gap-3 mt-2 text-sm text-gray-500">
+                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium
+                    {% if todo.priority.value == 'high' %}bg-red-100 text-red-800
+                    {% elif todo.priority.value == 'medium' %}bg-yellow-100 text-yellow-800
+                    {% else %}bg-green-100 text-green-800{% endif %}">
+                    優先度: {% if todo.priority.value == 'high' %}高{% elif todo.priority.value == 'medium' %}中{% else %}低{% endif %}
+                </span>
+
+                {% if todo.due_date %}
+                    <span class="inline-flex items-center">
+                        📅 {{ todo.due_date.strftime('%Y-%m-%d %H:%M') }}
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-2">
+            <button
+                {% if todo.completed %}disabled{% endif %}
+                hx-get="/todos/{{ todo.id }}/edit"
+                hx-target="#todo-{{ todo.id }}"
+                hx-swap="outerHTML"
+                class="px-3 py-1 {% if todo.completed %}bg-gray-300 cursor-not-allowed{% else %}bg-blue-500 hover:bg-blue-600{% endif %} text-white rounded text-sm transition"
+            >
+                編集
+            </button>
+            <button
+                {% if todo.completed %}disabled{% endif %}
+                hx-delete="/todos/{{ todo.id }}"
+                hx-target="#todo-{{ todo.id }}"
+                hx-swap="outerHTML swap:1s"
+                hx-confirm="本当に削除しますか？"
+                class="px-3 py-1 {% if todo.completed %}bg-gray-300 cursor-not-allowed{% else %}bg-red-500 hover:bg-red-600{% endif %} text-white rounded text-sm transition"
+            >
+                削除
+            </button>
+        </div>
+    </div>
+</div>

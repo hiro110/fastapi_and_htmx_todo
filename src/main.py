@@ -3,6 +3,13 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pathlib import Path
 
+# Import router and database
+from .routers import todos
+from .database import engine, Base
+
+# Create database tables
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(
     title="FastAPI HTMX Todo",
     description="FastAPIとHTMXを使用したモダンなTodoアプリケーション",
@@ -19,6 +26,9 @@ app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="stat
 
 # Setup templates
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+
+# Include routers
+app.include_router(todos.router)
 
 
 @app.get(
