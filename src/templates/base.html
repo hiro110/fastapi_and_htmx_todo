@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}FastAPI HTMX Todo{% endblock %}</title>
     <script src="/static/js/htmx.min.js"></script>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/output.css">
 </head>
-<body>
-    <div class="container">
-        <header>
-            <h1>FastAPI HTMX Todo App</h1>
+<body class="bg-gray-50">
+    <div class="max-w-4xl mx-auto px-5 py-5">
+        <header class="bg-white p-5 mb-5 rounded-lg shadow">
+            <h1 class="text-3xl font-bold text-gray-800">FastAPI HTMX Todo App</h1>
         </header>
-        <main>
+        <main class="bg-white p-5 rounded-lg shadow">
             {% block content %}{% endblock %}
         </main>
     </div>

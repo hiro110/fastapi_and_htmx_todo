@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@source "../../templates/**/*.html";
+
+@theme {
+  /* カスタムテーマ設定をここに追加できます */
+}

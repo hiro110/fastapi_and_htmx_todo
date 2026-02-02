@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-5">
+    <h2 class="text-2xl font-bold text-green-600 mb-2.5">環境構築が完了しました！</h2>
+    <p class="text-gray-700">FastAPI + HTMX Todo アプリの開発を始められます。</p>
+
+    <div class="mt-8 p-5 bg-gray-100 rounded-lg">
+        <h3 class="mb-4 text-xl font-semibold text-gray-800">確認事項:</h3>
+        <ul class="list-none space-y-2">
+            <li class="text-lg">✅ Python 3.14 がインストールされています</li>
+            <li class="text-lg">✅ uv パッケージマネージャーが設定されています</li>
+            <li class="text-lg">✅ FastAPI がインストールされています</li>
+            <li class="text-lg">✅ HTMX が読み込まれています</li>
+            <li class="text-lg">✅ Tailwind CSS が設定されています</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

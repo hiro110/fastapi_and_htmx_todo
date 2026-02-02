@@ -1,0 +1,53 @@
+from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from pathlib import Path
+
+app = FastAPI(
+    title="FastAPI HTMX Todo",
+    description="FastAPIとHTMXを使用したモダンなTodoアプリケーション",
+    version="0.1.0",
+    docs_url="/docs",
+    redoc_url="/redoc"
+)
+
+# Get the directory where this file is located
+BASE_DIR = Path(__file__).resolve().parent
+
+# Mount static files
+app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+
+# Setup templates
+templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+
+
+@app.get(
+    "/",
+    summary="トップページ",
+    description="アプリケーションのトップページを表示",
+    response_description="HTMLページ",
+    tags=["ページ"],
+    include_in_schema=True
+)
+async def root(request: Request):
+    """トップページを表示します。"""
+    return templates.TemplateResponse(
+        "index.html",
+        {"request": request}
+    )
+
+
+@app.get(
+    "/health",
+    summary="ヘルスチェック",
+    description="アプリケーションの状態を確認するためのエンドポイント",
+    response_description="ステータス情報",
+    tags=["システム"]
+)
+async def health():
+    """
+    アプリケーションが正常に動作しているかを確認します。
+
+    - **status**: アプリケーションの状態（ok/error）
+    """
+    return {"status": "ok"}

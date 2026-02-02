@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Binaries
+bin/
+
+# Tailwind CSS
+src/static/css/output.css
