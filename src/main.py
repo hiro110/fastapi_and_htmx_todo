@@ -3,17 +3,20 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pathlib import Path
 
-# Import router and database
-from .routers import todos
-from .database import engine, Base
+# Import new presentation layer router
+from .presentation.api import router as todos_router
+
+# Import infrastructure database and models
+from .infrastructure.database import engine, Base
+from .infrastructure.persistence.models import TodoModel
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="FastAPI HTMX Todo",
-    description="FastAPIとHTMXを使用したモダンなTodoアプリケーション",
-    version="0.1.0",
+    title="FastAPI HTMX Todo - Clean Architecture",
+    description="FastAPIとHTMXを使用したモダンなTodoアプリケーション（Clean Architecture版）",
+    version="2.0.0",
     docs_url="/docs",
     redoc_url="/redoc"
 )
@@ -28,7 +31,7 @@ app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="stat
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 # Include routers
-app.include_router(todos.router)
+app.include_router(todos_router)
 
 
 @app.get(
@@ -59,5 +62,6 @@ async def health():
     アプリケーションが正常に動作しているかを確認します。
 
     - **status**: アプリケーションの状態（ok/error）
+    - **architecture**: 使用しているアーキテクチャ
     """
-    return {"status": "ok"}
+    return {"status": "ok", "architecture": "clean"}
