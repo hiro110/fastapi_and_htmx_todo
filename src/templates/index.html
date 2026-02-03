@@ -1,19 +1,119 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="py-5">
-    <h2 class="text-2xl font-bold text-green-600 mb-2.5">環境構築が完了しました！</h2>
-    <p class="text-gray-700">FastAPI + HTMX Todo アプリの開発を始められます。</p>
+<div class="space-y-6">
+    <!-- Todo作成フォーム -->
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">新しいTodoを作成</h2>
+        <form
+            hx-post="/todos"
+            hx-target="#todo-list"
+            hx-swap="afterbegin"
+            hx-on:htmx:after-request="this.reset()"
+            class="space-y-4"
+        >
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-700 mb-2">
+                    タイトル <span class="text-red-500">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    required
+                    maxlength="200"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="例: 買い物に行く"
+                >
+            </div>
 
-    <div class="mt-8 p-5 bg-gray-100 rounded-lg">
-        <h3 class="mb-4 text-xl font-semibold text-gray-800">確認事項:</h3>
-        <ul class="list-none space-y-2">
-            <li class="text-lg">✅ Python 3.14 がインストールされています</li>
-            <li class="text-lg">✅ uv パッケージマネージャーが設定されています</li>
-            <li class="text-lg">✅ FastAPI がインストールされています</li>
-            <li class="text-lg">✅ HTMX が読み込まれています</li>
-            <li class="text-lg">✅ Tailwind CSS が設定されています</li>
-        </ul>
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700 mb-2">
+                    説明
+                </label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="3"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="詳細な説明を入力..."
+                ></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="priority" class="block text-sm font-medium text-gray-700 mb-2">
+                        優先度
+                    </label>
+                    <select
+                        id="priority"
+                        name="priority"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                        <option value="low">低</option>
+                        <option value="medium" selected>中</option>
+                        <option value="high">高</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="due_date" class="block text-sm font-medium text-gray-700 mb-2">
+                        期限
+                    </label>
+                    <input
+                        type="datetime-local"
+                        id="due_date"
+                        name="due_date"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                </div>
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition duration-200"
+            >
+                追加
+            </button>
+        </form>
+    </div>
+
+    <!-- フィルター -->
+    <div class="flex gap-2 justify-center">
+        <button
+            hx-get="/todos/list?filter=all"
+            hx-target="#todo-list"
+            class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg transition"
+        >
+            すべて
+        </button>
+        <button
+            hx-get="/todos/list?filter=active"
+            hx-target="#todo-list"
+            class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg transition"
+        >
+            未完了
+        </button>
+        <button
+            hx-get="/todos/list?filter=completed"
+            hx-target="#todo-list"
+            class="px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-lg transition"
+        >
+            完了
+        </button>
+    </div>
+
+    <!-- Todoリスト -->
+    <div
+        id="todo-list"
+        hx-get="/todos/list"
+        hx-trigger="load"
+        class="space-y-3"
+    >
+        <!-- Todos will be loaded here via HTMX -->
+        <div class="text-center text-gray-500 py-8">
+            読み込み中...
+        </div>
     </div>
 </div>
 {% endblock %}

@@ -14,3 +14,9 @@ bin/
 
 # Tailwind CSS
 src/static/css/output.css
+
+# Database
+todos.db
+todos.db-journal
+*.db
+*.db-journal

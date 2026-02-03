@@ -1,0 +1,9 @@
+{% if todos %}
+    {% for todo in todos %}
+        {% include 'todos/item.html' %}
+    {% endfor %}
+{% else %}
+    <div class="text-center text-gray-500 py-8">
+        Todoがまだありません。新しいTodoを作成してください。
+    </div>
+{% endif %}

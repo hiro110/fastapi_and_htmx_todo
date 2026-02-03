@@ -1,0 +1,38 @@
+{
+  "recommendations": [
+    // Python開発
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "charliermarsh.ruff",
+
+    // Web開発
+    "samuelcolvin.jinjahtml",
+    "bradlc.vscode-tailwindcss",
+
+    // データベース
+    "alexcvzz.vscode-sqlite",
+    "mtxr.sqltools",
+
+    // Git
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+
+    // ドキュメント
+    "bierner.markdown-mermaid",
+    "yzhang.markdown-all-in-one",
+    "davidanson.vscode-markdownlint",
+
+    // ユーティリティ
+    "aaron-bond.better-comments",
+    "wayou.vscode-todo-highlight",
+    "gruntfuggly.todo-tree",
+    "streetsidesoftware.code-spell-checker",
+    "editorconfig.editorconfig",
+
+    // HTMX
+    "otovo-oss.htmx-tags",
+
+    // REST API
+    "humao.rest-client",
+  ]
+}
